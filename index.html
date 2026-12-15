@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVY GOD ISRAELI 2027 | DJ GIL PRESENTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;900&family=Rubik:wght@600;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #04091a;
+      --blue-electric: #0077ff;
+      --gold: #f5c542;
+      --silver: #e2e8f0;
+    }
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: radial-gradient(circle at top center, #0c2354 0%, #050c24 55%, #020510 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Rubik', sans-serif;
+    }
+    .gold-text {
+      background: linear-gradient(180deg, #fff3b0 0%, #f5c542 48%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .silver-text {
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 55%, #64748b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-border {
+      border: 2px solid #f5c542;
+      box-shadow: 0 0 24px rgba(245, 197, 66, 0.25), inset 0 0 18px rgba(0, 119, 255, 0.25);
+    }
+    .glass-card {
+      background: rgba(8, 20, 52, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 197, 66, 0.28);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #f5c542 0%, #d99b16 100%);
+      color: #04091a;
+      font-weight: 900;
+      box-shadow: 0 6px 24px rgba(245, 197, 66, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(245, 197, 66, 0.6);
+    }
+    .btn-electric {
+      background: linear-gradient(135deg, #0088ff 0%, #0044cc 100%);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 119, 255, 0.4);
+    }
+    .firework-bg {
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(245, 197, 66, 0.22) 0%, transparent 25%),
+        radial-gradient(circle at 82% 18%, rgba(0, 136, 255, 0.28) 0%, transparent 28%),
+        radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.16) 0%, transparent 22%);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area { position: absolute; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body class="firework-bg">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-yellow-500/30 bg-[#04091a]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('public')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center text-[#04091a] font-black text-xl shadow-lg">👑</div>
+        <div>
+          <div class="font-display font-black text-lg leading-none gold-text">NOVY GOD ISRAELI 2027</div>
+          <div class="text-xs text-blue-300 font-bold tracking-wider">DJ GIL PRESENTS</div>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="switchView('public')" class="px-3 py-1.5 rounded-lg text-sm font-bold bg-blue-900/60 hover:bg-blue-800 border border-blue-500/40">עמוד ראשי והרשמה</button>
+        <button type="button" onclick="switchView('lookup')" class="px-3 py-1.5 rounded-lg text-sm font-bold bg-blue-900/60 hover:bg-blue-800 border border-blue-500/40">איתור והורדת כרטיס</button>
+        <button type="button" id="nav-scanner-btn" onclick="switchView('scanner')" class="hidden px-3 py-1.5 rounded-lg text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white">📷 סורק כניסה</button>
+        <button type="button" id="nav-admin-btn" onclick="switchView('admin')" class="hidden px-3 py-1.5 rounded-lg text-sm font-bold bg-yellow-500 text-[#04091a]">⚙️ ניהול אירוע</button>
+        <button type="button" id="nav-login-btn" onclick="openLoginModal()" class="px-3 py-1.5 rounded-lg text-sm font-bold border border-yellow-400/60 text-yellow-300 hover:bg-yellow-400/10">כניסת צוות</button>
+        <button type="button" id="nav-logout-btn" onclick="logoutStaff()" class="hidden px-3 py-1.5 rounded-lg text-sm font-bold bg-red-600/80 hover:bg-red-600 text-white">יציאה (<span id="staff-role-badge"></span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+
+    <!-- ==================== VIEW 1: PUBLIC REGISTRATION ==================== -->
+    <section id="view-public" class="space-y-8">
+      <!-- HERO BANNER -->
+      <div class="relative rounded-3xl overflow-hidden gold-border bg-gradient-to-b from-[#0a1e4d] via-[#061233] to-[#03081a] p-6 md:p-10 text-center shadow-2xl">
+        <div class="flex justify-center items-center gap-3 mb-3 text-2xl md:text-3xl">
+          <span>🇮🇱</span>
+          <span>🎧</span>
+          <span class="text-4xl">👑</span>
+          <span>🎆</span>
+          <span>🇮🇱</span>
+        </div>
+        <div class="inline-block px-4 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-xs md:text-sm font-bold mb-3">
+          הפקת השנה החדשה הרשמית • מקומות מוגבלים
+        </div>
+        <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl tracking-tight leading-tight">
+          <span class="silver-text block">NOVY GOD</span>
+          <span class="gold-text block">ISRAELI 2027</span>
+        </h1>
+        <div class="mt-3 inline-block px-6 py-1.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-[#04091a] font-display font-black text-lg md:text-xl shadow-lg">
+          ★ DJ GIL PRESENTS ★
+        </div>
+        <p class="mt-4 text-blue-100 max-w-2xl mx-auto text-base md:text-lg">
+          חוגגים את כניסת שנת 2027 באווירת פסטיבל מחשמלת עם תאורת במה, זיקוקים, מוזיקה מטורפת ואנרגיות שיא!
+        </p>
+
+        <!-- EVENT DETAILS GRID -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-7 max-w-4xl mx-auto">
+          <div class="glass-card rounded-2xl p-3.5">
+            <div class="text-xs text-blue-300">תאריך ושעה</div>
+            <div class="font-black text-lg text-white">31.12.2026</div>
+            <div class="text-sm font-bold text-yellow-400">20:00 (יום חמישי)</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5">
+            <div class="text-xs text-blue-300">מיקום</div>
+            <div class="font-black text-lg text-white">חדר אירועים</div>
+            <div class="text-xs text-blue-200">מתחם VIP</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5">
+            <div class="text-xs text-blue-300">מחיר כרטיס</div>
+            <div class="font-black text-2xl gold-text">10 ₪</div>
+            <div class="text-xs text-emerald-300 font-bold">מזומן בלבד בכניסה</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5">
+            <div class="text-xs text-blue-300">מקומות שנותרו</div>
+            <div id="remaining-seats-badge" class="font-black text-2xl text-cyan-300">80 / 80</div>
+            <div class="text-xs text-blue-200">הזדרזו להירשם!</div>
+          </div>
+        </div>
+
+        <div class="mt-7">
+          <a href="#register-section" class="btn-gold inline-block px-8 py-4 rounded-2xl text-lg md:text-xl">
+            🎟️ הרשמה לאירוע והפקת כרטיס VIP
+          </a>
+        </div>
+      </div>
+
+      <!-- REGISTRATION FORM -->
+      <div id="register-section" class="max-w-xl mx-auto glass-card rounded-3xl p-6 md:p-8 gold-border">
+        <h2 class="font-display font-black text-2xl md:text-3xl text-center gold-text mb-2">הרשמה והפקת כרטיס כניסה</h2>
+        <p class="text-center text-sm text-blue-200 mb-6">
+          התשלום מתבצע <strong>במזומן בלבד (10 ₪ לכרטיס)</strong> בכניסה לאירוע. לכל כרטיס יופק קוד QR אישי להורדה.
+        </p>
+
+        <form id="registration-form" onsubmit="handleRegistration(event)" class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-blue-100 mb-1">שם מלא *</label>
+            <input type="text" id="reg-name" required placeholder="הכנס שם פרטי ומשפחה"
+              class="w-full px-4 py-3 rounded-xl bg-[#04091a] border border-blue-500/50 text-white focus:outline-none focus:border-yellow-400" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-blue-100 mb-1">מספר טלפון *</label>
+            <input type="tel" id="reg-phone" required placeholder="050-0000000"
+              class="w-full px-4 py-3 rounded-xl bg-[#04091a] border border-blue-500/50 text-white focus:outline-none focus:border-yellow-400" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-sm font-bold text-blue-100">בעיות אלרגיה / רגישויות (חובה) *</label>
+              <button type="button" onclick="setNoAllergies()"
+                class="px-3 py-1 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                אין לי אלרגיות ✅
+              </button>
+            </div>
+            <input type="text" id="reg-allergies" required placeholder="פרט אלרגיות (לדוגמה: בוטנים, חלב, גלוטן) או לחץ 'אין לי אלרגיות'"
+              class="w-full px-4 py-3 rounded-xl bg-[#04091a] border border-blue-500/50 text-white focus:outline-none focus:border-yellow-400" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-blue-100 mb-1">כמות כרטיסים (1–5) *</label>
+            <select id="reg-qty" onchange="updateOrderTotalPreview()"
+              class="w-full px-4 py-3 rounded-xl bg-[#04091a] border border-blue-500/50 text-white focus:outline-none focus:border-yellow-400">
+              <option value="1">1 כרטיס (10 ₪ במזומן בכניסה)</option>
+              <option value="2">2 כרטיסים (20 ₪ במזומן בכניסה)</option>
+              <option value="3">3 כרטיסים (30 ₪ במזומן בכניסה)</option>
+              <option value="4">4 כרטיסים (40 ₪ במזומן בכניסה)</option>
+              <option value="5">5 כרטיסים (50 ₪ במזומן בכניסה)</option>
+            </select>
+          </div>
+
+          <!-- DETAILED SAFETY & DISCLAIMER DOCUMENT BEFORE ENTRY -->
+          <div class="p-4 rounded-2xl bg-[#04091a] border border-yellow-500/50 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-black text-yellow-300">📜 מסמך בטיחות, כללי התנהגות והיעדר אחריות (חובה לקרוא ולאשר)</div>
+              <button type="button" onclick="confirmReadAllTerms()"
+                class="px-3 py-1 rounded-lg bg-yellow-400 text-[#04091a] text-xs font-black hover:bg-yellow-300 transition shrink-0">
+                קראתי הכל
+              </button>
+            </div>
+
+            <div id="safety-doc-box" class="max-h-48 overflow-y-auto p-3 rounded-xl bg-blue-950/50 border border-blue-500/30 text-xs leading-relaxed text-blue-100 space-y-2">
+              <p class="font-bold text-yellow-300">מסמך הצהרה ואישור השתתפות – NOVY GOD ISRAELI 2027 (DJ GIL PRESENTS)</p>
+              <p><strong>1. היעדר אחריות לנפילות, החלקות ופציעות:</strong> ההשתתפות באירוע היא על אחריותו הבלעדית של המשתתף. המארגנים, DJ GIL, בעלי המקום והצוות אינם לוקחים שום אחריות על נפילות, החלקות, מעידות, חבלות, פציעות גופניות, פגיעות או כל נזק שיקרה למישהו שנפל או שיקרה לו משהו במהלך הכניסה, השהייה או היציאה מהאירוע.</p>
+              <p><strong>2. אחריות אישית ותנועה במתחם:</strong> המשתתף מתחייב לנהוג בזהירות, לשים לב למדרגות, כבלים, תאורה עמומה, משטחים רטובים או צפיפות, ולא לבצע פעולות מסוכנות או קפיצות שעלולות לגרום לנפילה או פגיעה.</p>
+              <p><strong>3. רכוש אישי וציוד:</strong> המארגנים אינם אחראים על אובדן, גניבה או נזק לטלפונים, מעילים, תיקים או חפצים אישיים.</p>
+              <p><strong>4. אלרגיות ומצב בריאותי:</strong> המשתתף מצהיר שמסר מידע מלא ואמת לגבי אלרגיות/רגישויות, ומאשר שהוא כשיר להשתתף באירוע מוזיקה ותאורה.</p>
+              <p><strong>5. תשלום וכרטיסים:</strong> מחיר כרטיס הוא 10 ₪ במזומן בלבד בכניסה. כרטיס שמומש לא יאפשר כניסה חוזרת ללא אישור הצוות, והצוות רשאי למנוע כניסה או להוציא מהמקום מי שמסכן את הבטיחות.</p>
+            </div>
+
+            <label class="flex items-start gap-2.5 cursor-pointer pt-1">
+              <input type="checkbox" id="reg-accept-terms" required
+                class="mt-1 w-4 h-4 accent-yellow-400 cursor-pointer shrink-0" />
+              <span class="text-xs font-bold text-white leading-snug">
+                קראתי הכל – אני מאשר שקראתי את כל המסמך ומבין שאין אחריות על נפילות או אם מישהו נפל או קרה לו משהו. *
+              </span>
+            </label>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-blue-950/70 border border-blue-400/30 flex justify-between items-center text-sm">
+            <span>סך הכל לתשלום במזומן בכניסה:</span>
+            <span id="order-total-preview" class="font-black text-xl gold-text">10 ₪</span>
+          </div>
+
+          <button type="submit" id="reg-submit-btn" class="w-full btn-gold py-4 rounded-2xl text-lg">
+            הפק כרטיסי VIP עכשיו ✨
+          </button>
+        </form>
+      </div>
+
+      <!-- GENERATED TICKETS OUTPUT -->
+      <div id="generated-tickets-container" class="hidden space-y-6">
+        <div class="glass-card rounded-3xl p-6 border-2 border-emerald-400/60 text-center">
+          <div class="text-4xl mb-2">🎉</div>
+          <h3 class="font-display font-black text-2xl text-emerald-300">ההרשמה הושלמה בהצלחה!</h3>
+          <p class="text-sm text-blue-100 mt-1">
+            קוד ההזמנה שלך: <span id="order-code-display" class="font-mono font-black text-yellow-300 text-base"></span>
+          </p>
+          <p class="text-xs text-blue-200 mt-1">הורד כל כרטיס בנפרד למכשיר שלך והצג אותו בכניסה לאירוע.</p>
+          <div class="mt-4">
+            <button type="button" onclick="window.print()" class="btn-electric px-5 py-2.5 rounded-xl text-sm">🖨️ הדפסת כל הכרטיסים</button>
+          </div>
+        </div>
+
+        <div id="tickets-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TICKET LOOKUP ==================== -->
+    <section id="view-lookup" class="hidden max-w-2xl mx-auto space-y-6">
+      <div class="glass-card rounded-3xl p-6 md:p-8 gold-border">
+        <h2 class="font-display font-black text-2xl gold-text mb-2">איתור והורדת כרטיסים קיימים</h2>
+        <p class="text-sm text-blue-200 mb-4">הזן מספר טלפון או מספר כרטיס (לדוגמה: 001) כדי לצפות בכרטיס ולהוריד אותו כקובץ PNG.</p>
+        <div class="flex gap-2">
+          <input type="text" id="lookup-query" placeholder="הזן טלפון או מספר כרטיס..."
+            class="flex-1 px-4 py-3 rounded-xl bg-[#04091a] border border-blue-500/50 text-white" />
+          <button type="button" onclick="lookupTickets()" class="btn-gold px-6 py-3 rounded-xl">חפש</button>
+        </div>
+      </div>
+      <div id="lookup-results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 justify-items-center"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: STAFF ENTRY SCANNER ==================== -->
+    <section id="view-scanner" class="hidden max-w-xl mx-auto space-y-6">
+      <div class="glass-card rounded-3xl p-6 gold-border text-center">
+        <h2 class="font-display font-black text-2xl gold-text">מערכת סריקת כרטיסים בכניסה</h2>
+        <p class="text-xs text-blue-200 mt-1">מחובר בתור: <span id="scanner-staff-name" class="font-bold text-yellow-300"></span></p>
+
+        <div class="mt-4 flex flex-wrap justify-center gap-3">
+          <button type="button" id="start-cam-btn" onclick="requestCameraAndScan()" class="btn-gold px-6 py-3 rounded-xl text-base">
+            📷 הפעל מצלמה וסרוק כרטיס
+          </button>
+          <button type="button" id="stop-cam-btn" onclick="stopQrScanner()" class="hidden bg-red-600 px-5 py-3 rounded-xl font-bold text-sm">
+            עצור מצלמה
+          </button>
+        </div>
+
+        <div class="mt-3 flex flex-wrap justify-center gap-2">
+          <label class="inline-flex items-center justify-center gap-2 cursor-pointer px-4 py-2.5 rounded-xl bg-blue-900/70 hover:bg-blue-800 border border-blue-400/40 text-xs sm:text-sm font-bold text-blue-100">
+            📸 צלם כרטיס עם מצלמת הטלפון
+            <input type="file" id="qr-image-file" accept="image/*" capture="environment" onchange="scanQrFromImageFile(event)" class="hidden" />
+          </label>
+          <button type="button" onclick="playCashRegisterBeep()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500/40 text-xs sm:text-sm font-bold text-yellow-300">
+            🔊 בדוק צליל קופה
+          </button>
+        </div>
+
+        <div id="camera-status-msg" class="hidden mt-3 p-3 rounded-xl bg-amber-500/20 border border-amber-400/50 text-xs text-amber-200"></div>
+
+        <div id="qr-reader" class="mt-4 mx-auto max-w-sm rounded-2xl overflow-hidden border border-yellow-400/40"></div>
+        <div id="qr-file-temp" class="hidden"></div>
+
+        <!-- MANUAL SEARCH -->
+        <div class="mt-6 pt-5 border-t border-blue-500/30">
+          <label class="block text-xs font-bold text-blue-200 mb-2">בדיקה ידנית לפי מספר כרטיס או קוד כרטיס:</label>
+          <div class="flex gap-2">
+            <input type="text" id="manual-ticket-input" placeholder="לדוגמה: 001 או קוד כרטיס"
+              class="flex-1 px-4 py-2.5 rounded-xl bg-[#04091a] border border-blue-500/50 text-white text-center font-bold" />
+            <button type="button" onclick="manualTicketCheck()" class="btn-electric px-5 py-2.5 rounded-xl">בדוק כרטיס</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCAN RESULT CARD -->
+      <div id="scan-result-panel" class="hidden glass-card rounded-3xl p-6 border-2"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: ADMIN DASHBOARD ==================== -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display font-black text-3xl gold-text">לוח בקרה ראשי – NOVY GOD ISRAELI 2027</h2>
+          <p class="text-sm text-blue-200">ניהול בזמן אמת • הרשאה: מנהל ראשי</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportRegistrationsCSV()" class="btn-electric px-4 py-2 rounded-xl text-sm">📥 ייצוא נרשמים ל-CSV</button>
+          <button type="button" onclick="exportBackupJSON()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-4 py-2 rounded-xl text-sm font-bold">💾 גיבוי נתונים</button>
+          <label class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-4 py-2 rounded-xl text-sm font-bold cursor-pointer">
+            📂 שחזור גיבוי
+            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- ADMIN TABS -->
+      <div class="flex flex-wrap gap-2 border-b border-blue-500/30 pb-3">
+        <button type="button" onclick="switchAdminTab('stats')" id="tab-btn-stats" class="admin-tab-btn px-4 py-2 rounded-xl font-bold bg-yellow-400 text-[#04091a]">📊 סטטיסטיקות ונתונים</button>
+        <button type="button" onclick="switchAdminTab('tickets')" id="tab-btn-tickets" class="admin-tab-btn px-4 py-2 rounded-xl font-bold bg-blue-950 text-blue-200">🎟️ רשימת נרשמים וכרטיסים</button>
+        <button type="button" onclick="switchAdminTab('staff')" id="tab-btn-staff" class="admin-tab-btn px-4 py-2 rounded-xl font-bold bg-blue-950 text-blue-200">🛡️ צוות והרשאות</button>
+        <button type="button" onclick="switchAdminTab('shopping')" id="tab-btn-shopping" class="admin-tab-btn px-4 py-2 rounded-xl font-bold bg-blue-950 text-blue-200">🛒 רשימת ציוד וקניות (פרטי)</button>
+      </div>
+
+      <!-- TAB 1: STATS -->
+      <div id="admin-tab-stats" class="space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4" id="admin-kpi-grid"></div>
+        <div class="glass-card rounded-3xl p-6">
+          <h3 class="font-bold text-lg text-yellow-300 mb-4">התפלגות קיבולת, תשלומים וכניסות</h3>
+          <div id="admin-visual-bars" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: REGISTRATIONS TABLE -->
+      <div id="admin-tab-tickets" class="hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 grid grid-cols-1 md:grid-cols-4 gap-3">
+          <input type="text" id="admin-search-input" oninput="renderAdminTicketsTable()" placeholder="חיפוש לפי שם, טלפון, אלרגיה או מספר כרטיס..."
+            class="md:col-span-2 px-4 py-2.5 rounded-xl bg-[#04091a] border border-blue-500/50 text-white text-sm" />
+          <select id="admin-filter-paid" onchange="renderAdminTicketsTable()" class="px-3 py-2.5 rounded-xl bg-[#04091a] border border-blue-500/50 text-white text-sm">
+            <option value="all">כל מצבי התשלום</option>
+            <option value="paid">שולם במזומן ✓</option>
+            <option value="unpaid">טרם שולם</option>
+          </select>
+          <select id="admin-filter-entered" onchange="renderAdminTicketsTable()" class="px-3 py-2.5 rounded-xl bg-[#04091a] border border-blue-500/50 text-white text-sm">
+            <option value="all">כל מצבי הכניסה</option>
+            <option value="entered">נכנס לאירוע ✓</option>
+            <option value="not_entered">טרם נכנס</option>
+          </select>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-x-auto">
+          <table class="w-full text-right text-sm">
+            <thead class="bg-blue-950/90 text-yellow-300 border-b border-yellow-500/30">
+              <tr>
+                <th class="p-3">מס׳ כרטיס</th>
+                <th class="p-3">שם מלא</th>
+                <th class="p-3">טלפון</th>
+                <th class="p-3">אלרגיות</th>
+                <th class="p-3">כמות בהזמנה</th>
+                <th class="p-3">אישור תקנון</th>
+                <th class="p-3">מצב תשלום</th>
+                <th class="p-3">מצב כניסה</th>
+                <th class="p-3">תאריך הרשמה</th>
+                <th class="p-3">פעולות</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tickets-tbody" class="divide-y divide-blue-900/60"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: STAFF MANAGEMENT -->
+      <div id="admin-tab-staff" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-card rounded-3xl p-6">
+          <h3 class="font-bold text-xl gold-text mb-4">הוספת עובד או מנהל חדש</h3>
+          <form onsubmit="addStaffUser(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs text-blue-200 mb-1">שם מלא</label>
+              <input type="text" id="new-staff-name" required placeholder="שם העובד"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#04091a] border border-blue-500/50 text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-blue-200 mb-1">אימייל להתחברות</label>
+              <input type="email" id="new-staff-email" required placeholder="worker@novygod2027.co.il"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#04091a] border border-blue-500/50 text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-blue-200 mb-1">סיסמה</label>
+              <input type="text" id="new-staff-pass" required placeholder="בחר סיסמה"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#04091a] border border-blue-500/50 text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-blue-200 mb-1">סוג הרשאה</label>
+              <select id="new-staff-role" class="w-full px-3.5 py-2.5 rounded-xl bg-[#04091a] border border-blue-500/50 text-white">
+                <option value="scanner">עובד כניסה (סריקת QR וגביית מזומן בלבד)</option>
+                <option value="admin">מנהל ראשי (גישה מלאה להכל)</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full btn-gold py-3 rounded-xl">צור משתמש צוות</button>
+          </form>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6">
+          <h3 class="font-bold text-xl text-blue-200 mb-4">רשימת משתמשי צוות פעילים</h3>
+          <div id="staff-list-container" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PRIVATE SHOPPING & EQUIPMENT LIST -->
+      <div id="admin-tab-shopping" class="hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-xs text-blue-300">תקציב ראשוני מוגדר</div>
+            <div class="flex items-center gap-2 mt-1">
+              <input type="number" id="budget-input" value="300" onchange="updateBudget(this.value)"
+                class="w-28 px-3 py-1 rounded-lg bg-[#04091a] border border-yellow-400/50 font-black text-xl gold-text" />
+              <span class="font-bold">₪</span>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-xs text-blue-300">סך הוצאות בפועל</div>
+            <div id="shopping-spent-display" class="font-black text-2xl text-amber-400 mt-1">0 ₪</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-xs text-blue-300">יתרת תקציב נותרת</div>
+            <div id="shopping-remaining-display" class="font-black text-2xl text-emerald-400 mt-1">300 ₪</div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6">
+          <h3 class="font-bold text-lg gold-text mb-3">הוספת פריט לרשימת ציוד וקניות (גלוי למנהל ראשי בלבד)</h3>
+          <form onsubmit="addShoppingItem(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input type="text" id="shop-name" required placeholder="שם הפריט / ציוד"
+              class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-[#04091a] border border-blue-500/50 text-white" />
+            <input type="number" id="shop-price" required min="0" step="1" placeholder="מחיר (₪)"
+              class="px-3.5 py-2.5 rounded-xl bg-[#04091a] border border-blue-500/50 text-white" />
+            <button type="submit" class="btn-gold py-2.5 rounded-xl">הוסף לרשימה</button>
+          </form>
+
+          <div id="shopping-items-list" class="mt-6 space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STAFF LOGIN MODAL (EMPTY EMAIL & PASSWORD FOR EVERYONE) -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 md:p-8 max-w-md w-full gold-border relative">
+      <button type="button" onclick="closeLoginModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-xl">✕</button>
+      <div class="text-center mb-5">
+        <div class="text-3xl mb-1">🛡️</div>
+        <h3 class="font-display font-black text-2xl gold-text">כניסת צוות והנהלה</h3>
+        <p class="text-xs text-blue-200 mt-1">גישה מאובטחת למנהל ראשי ולעובדי סריקה בכניסה</p>
+      </div>
+      <form onsubmit="handleStaffLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-blue-200 mb-1">אימייל</label>
+          <input type="email" id="login-email" value="" required autocomplete="off" placeholder="הכנס אימייל"
+            class="w-full px-4 py-3 rounded-xl bg-[#04091a] border border-blue-500/50 text-white text-left" dir="ltr" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-blue-200 mb-1">סיסמה</label>
+          <input type="password" id="login-password" value="" required autocomplete="new-password" placeholder="הכנס סיסמה"
+            class="w-full px-4 py-3 rounded-xl bg-[#04091a] border border-blue-500/50 text-white text-left" dir="ltr" />
+        </div>
+        <button type="submit" class="w-full btn-gold py-3.5 rounded-xl text-base">התחבר למערכת</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HIDDEN PRINT AREA -->
+  <div id="print-area" class="hidden"></div>
+
+  <script>
+    const STORAGE_KEY = 'NOVY_GOD_2027_DB_V9';
+    const SESSION_KEY = 'NOVY_GOD_2027_SESSION_V9';
+    const MAX_CAPACITY = 80;
+    const TICKET_PRICE = 10;
+
+    // ==================== SOUND ENGINE (CASH REGISTER BEEP) ====================
+    let sharedAudioCtx = null;
+
+    function getAudioContext() {
+      if (!sharedAudioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          sharedAudioCtx = new AudioCtx();
+        }
+      }
+      if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    function playCashRegisterBeep() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const osc1 = ctx.createOscillator();
+        const gain1 = ctx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(1950, now);
+        osc1.frequency.setValueAtTime(2450, now + 0.055);
+        gain1.gain.setValueAtTime(0.35, now);
+        gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc1.connect(gain1);
+        gain1.connect(ctx.destination);
+        osc1.start(now);
+        osc1.stop(now + 0.15);
+
+        const osc2 = ctx.createOscillator();
+        const gain2 = ctx.createGain();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(3136, now + 0.12);
+        gain2.gain.setValueAtTime(0.22, now + 0.12);
+        gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        osc2.connect(gain2);
+        gain2.connect(ctx.destination);
+        osc2.start(now + 0.12);
+        osc2.stop(now + 0.44);
+      } catch (e) {}
+    }
+
+    function playErrorBuzz() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.linearRampToValueAtTime(120, now + 0.35);
+        gain.gain.setValueAtTime(0.28, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.4);
+      } catch (e) {}
+    }
+
+    // ==================== DATABASE & AUTH ====================
+    function getDefaultState() {
+      return {
+        tickets: [],
+        staff: [
+          {
+            id: 'admin-root',
+            name: 'DJ GIL (מנהל ראשי)',
+            email: 'gil28113@gmail.com',
+            password: '2027',
+            role: 'admin'
+          }
+        ],
+        budget: 300,
+        shopping: []
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const init = getDefaultState();
+          saveDB(init);
+          return init;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed.staff || !parsed.staff.some(s => s.email.toLowerCase() === 'gil28113@gmail.com')) {
+          parsed.staff = parsed.staff || [];
+          parsed.staff.unshift({
+            id: 'admin-root',
+            name: 'DJ GIL (מנהל ראשי)',
+            email: 'gil28113@gmail.com',
+            password: '2027',
+            role: 'admin'
+          });
+          saveDB(parsed);
+        }
+        return parsed;
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveDB(db) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {}
+      updateRemainingSeatsUI();
+    }
+
+    function getSession() {
+      try {
+        return JSON.parse(sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setSession(user) {
+      try {
+        if (user) {
+          const str = JSON.stringify(user);
+          sessionStorage.setItem(SESSION_KEY, str);
+          localStorage.setItem(SESSION_KEY, str);
+        } else {
+          sessionStorage.removeItem(SESSION_KEY);
+          localStorage.removeItem(SESSION_KEY);
+        }
+      } catch (e) {}
+      updateAuthUI();
+    }
+
+    function switchView(viewName) {
+      const session = getSession();
+      if (viewName === 'admin' && (!session || session.role !== 'admin')) {
+        alert('גישה למנהל ראשי בלבד.');
+        openLoginModal();
+        return;
+      }
+      if (viewName === 'scanner' && !session) {
+        alert('יש להתחבר כעובד כניסה או מנהל.');
+        openLoginModal();
+        return;
+      }
+
+      stopQrScanner();
+      ['public', 'lookup', 'scanner', 'admin'].forEach(v => {
+        document.getElementById('view-' + v).classList.add('hidden');
+      });
+      document.getElementById('view-' + viewName).classList.remove('hidden');
+
+      if (viewName === 'admin') {
+        renderAdminDashboard();
+      }
+      if (viewName === 'scanner' && session) {
+        document.getElementById('scanner-staff-name').textContent = session.name;
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById('login-email').value = '';
+      document.getElementById('login-password').value = '';
+      document.getElementById('login-modal').classList.remove('hidden');
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+
+    function handleStaffLogin(e) {
+      e.preventDefault();
+      getAudioContext();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value.trim();
+
+      if (email === 'gil28113@gmail.com' && password === '2027') {
+        const rootUser = {
+          id: 'admin-root',
+          name: 'DJ GIL (מנהל ראשי)',
+          email: 'gil28113@gmail.com',
+          role: 'admin'
+        };
+        setSession(rootUser);
+        closeLoginModal();
+        switchView('admin');
+        return;
+      }
+
+      const db = loadDB();
+      const user = db.staff.find(s => s.email.toLowerCase() === email && s.password === password);
+      if (!user) {
+        alert('אימייל או סיסמה שגויים.');
+        return;
+      }
+
+      setSession({ id: user.id, name: user.name, email: user.email, role: user.role });
+      closeLoginModal();
+
+      if (user.role === 'admin') {
+        switchView('admin');
+      } else {
+        switchView('scanner');
+      }
+    }
+
+    function logoutStaff() {
+      setSession(null);
+      switchView('public');
+    }
+
+    function updateAuthUI() {
+      const session = getSession();
+      const loginBtn = document.getElementById('nav-login-btn');
+      const logoutBtn = document.getElementById('nav-logout-btn');
+      const scannerBtn = document.getElementById('nav-scanner-btn');
+      const adminBtn = document.getElementById('nav-admin-btn');
+
+      if (session) {
+        loginBtn.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        scannerBtn.classList.remove('hidden');
+        document.getElementById('staff-role-badge').textContent = session.role === 'admin' ? 'מנהל ראשי' : 'עובד כניסה';
+        if (session.role === 'admin') {
+          adminBtn.classList.remove('hidden');
+        } else {
+          adminBtn.classList.add('hidden');
+        }
+      } else {
+        loginBtn.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+        scannerBtn.classList.add('hidden');
+        adminBtn.classList.add('hidden');
+      }
+    }
+
+    function updateRemainingSeatsUI() {
+      const db = loadDB();
+      const activeCount = db.tickets.filter(t => !t.cancelled).length;
+      const remaining = Math.max(0, MAX_CAPACITY - activeCount);
+      const badge = document.getElementById('remaining-seats-badge');
+      if (badge) {
+        badge.textContent = `${remaining} / ${MAX_CAPACITY}`;
+      }
+    }
+
+    function updateOrderTotalPreview() {
+      const qty = parseInt(document.getElementById('reg-qty').value, 10) || 1;
+      document.getElementById('order-total-preview').textContent = `${qty * TICKET_PRICE} ₪`;
+    }
+
+    function setNoAllergies() {
+      const input = document.getElementById('reg-allergies');
+      input.value = 'אין לי';
+      input.focus();
+    }
+
+    function confirmReadAllTerms() {
+      const box = document.getElementById('safety-doc-box');
+      if (box) {
+        box.scrollTop = box.scrollHeight;
+      }
+      const checkbox = document.getElementById('reg-accept-terms');
+      if (checkbox) {
+        checkbox.checked = true;
+      }
+    }
+
+    function generateSecureToken() {
+      const arr = new Uint8Array(4);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function buildTicketQrPayload(ticket) {
+      const digitsPhone = (ticket.phone || '0500000000').replace(/\D/g, '') || '0500000000';
+      return `NG27|${ticket.ticketNumber}|${digitsPhone}|${ticket.id}`;
+    }
+
+    function generateRealQrToDiv(targetDiv, payloadText, sizePx) {
+      targetDiv.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(targetDiv, {
+          text: payloadText,
+          width: sizePx,
+          height: sizePx,
+          colorDark: '#000000',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+
+    let isSubmitting = false;
+
+    function handleRegistration(e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+      isSubmitting = true;
+
+      const submitBtn = document.getElementById('reg-submit-btn');
+      submitBtn.disabled = true;
+
+      try {
+        const name = document.getElementById('reg-name').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const allergies = document.getElementById('reg-allergies').value.trim();
+        const qty = parseInt(document.getElementById('reg-qty').value, 10);
+        const acceptedTerms = document.getElementById('reg-accept-terms').checked;
+
+        if (!acceptedTerms) {
+          alert('יש ללחוץ "קראתי הכל" ולאשר את מסמך הבטיחות והיעדר האחריות לפני ההרשמה.');
+          return;
+        }
+
+        if (!name || !phone || !allergies || qty < 1 || qty > 5) {
+          alert('נא למלא שם מלא, טלפון, שדה אלרגיות וכמות כרטיסים תקינה (1–5).');
+          return;
+        }
+
+        const db = loadDB();
+        const activeCount = db.tickets.filter(t => !t.cancelled).length;
+        if (activeCount + qty > MAX_CAPACITY) {
+          alert(`מצטערים! נותרו רק ${MAX_CAPACITY - activeCount} מקומות פנויים באירוע.`);
+          return;
+        }
+
+        const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+        const createdAt = new Date().toLocaleString('he-IL');
+        const createdTickets = [];
+
+        for (let i = 0; i < qty; i++) {
+          const nextNum = db.tickets.length + 1;
+          const ticketNumber = String(nextNum).padStart(3, '0');
+          const ticket = {
+            id: generateSecureToken(),
+            ticketNumber: ticketNumber,
+            orderId: orderId,
+            orderQty: qty,
+            fullName: name,
+            phone: phone,
+            allergies: allergies,
+            acceptedSafetyTerms: true,
+            acceptedAt: createdAt,
+            price: TICKET_PRICE,
+            paid: false,
+            paidBy: null,
+            paidAt: null,
+            entered: false,
+            enteredBy: null,
+            enteredAt: null,
+            cancelled: false,
+            createdAt: createdAt
+          };
+          db.tickets.push(ticket);
+          createdTickets.push(ticket);
+        }
+
+        saveDB(db);
+        document.getElementById('registration-form').reset();
+        updateOrderTotalPreview();
+
+        document.getElementById('order-code-display').textContent = orderId;
+        document.getElementById('generated-tickets-container').classList.remove('hidden');
+        renderTicketCards(createdTickets, 'tickets-cards-grid');
+        document.getElementById('generated-tickets-container').scrollIntoView({ behavior: 'smooth' });
+      } finally {
+        setTimeout(() => {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+        }, 800);
+      }
+    }
+
+    function renderTicketCards(tickets, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+
+      tickets.forEach(ticket => {
+        const allergyText = ticket.allergies || 'אין לי';
+        const hasAllergy = allergyText !== 'אין לי' && allergyText !== 'אין';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'w-full max-w-[330px] flex flex-col items-center gap-3';
+
+        const card = document.createElement('div');
+        card.className = 'w-full rounded-3xl p-5 gold-border relative overflow-hidden text-center shadow-2xl';
+        card.style.background = 'radial-gradient(circle at top, #12317a 0%, #061233 55%, #030714 100%)';
+
+        card.innerHTML = `
+          <div class="flex justify-between items-center text-xs text-yellow-300 font-bold mb-2">
+            <span>👑 VIP PASS</span>
+            <span>🇮🇱 2027 🇮🇱</span>
+          </div>
+          <div class="font-display font-black text-2xl leading-tight">
+            <span class="silver-text block">NOVY GOD</span>
+            <span class="gold-text block">ISRAELI 2027</span>
+          </div>
+          <div class="mt-1 inline-block px-4 py-0.5 rounded-full bg-yellow-400 text-[#04091a] font-black text-xs">
+            DJ GIL
+          </div>
+          <div class="mt-3 text-sm font-black tracking-widest text-cyan-300 border-y border-yellow-400/40 py-1">
+            — כרטיס כניסה —
+          </div>
+
+          <div class="my-3 flex justify-center">
+            <div id="qr-holder-${ticket.id}" class="p-3 bg-white rounded-2xl shadow-lg inline-flex items-center justify-center"></div>
+          </div>
+
+          <div class="font-black text-lg text-white truncate">${escapeHtml(ticket.fullName)}</div>
+          <div class="mt-1 inline-block px-4 py-1 rounded-lg bg-yellow-400/20 border border-yellow-400 text-yellow-300 font-black text-base">
+            מספר כרטיס: #${ticket.ticketNumber}
+          </div>
+
+          <div class="mt-2.5 px-3 py-1.5 rounded-xl text-xs font-bold ${hasAllergy ? 'bg-red-500/25 border border-red-400 text-red-200' : 'bg-blue-950/60 border border-blue-500/30 text-blue-200'}">
+            אלרגיות: ${escapeHtml(allergyText)}
+          </div>
+
+          <div class="mt-2.5 grid grid-cols-2 gap-2 text-xs bg-blue-950/70 p-2.5 rounded-xl border border-blue-400/30">
+            <div>
+              <div class="text-blue-300">תאריך ושעה</div>
+              <div class="font-bold text-white">31.12.2026 | 20:00</div>
+            </div>
+            <div>
+              <div class="text-blue-300">מחיר כרטיס</div>
+              <div class="font-black text-yellow-300">10 ₪</div>
+            </div>
+          </div>
+
+          <div class="mt-3 text-xs font-bold ${ticket.paid ? 'text-emerald-400' : 'text-amber-300'}">
+            ${ticket.paid ? '✓ שולם במזומן' : 'תשלום במזומן בכניסה • טרם שולם'}
+          </div>
+        `;
+
+        const downloadBtn = document.createElement('button');
+        downloadBtn.type = 'button';
+        downloadBtn.className = 'w-full btn-gold py-3 rounded-xl text-sm flex items-center justify-center gap-2';
+        downloadBtn.innerHTML = '⬇️ הורדת הכרטיס (PNG איכותי)';
+        downloadBtn.onclick = () => downloadTicketPNG(ticket);
+
+        wrapper.appendChild(card);
+        wrapper.appendChild(downloadBtn);
+        container.appendChild(wrapper);
+
+        const holder = document.getElementById(`qr-holder-${ticket.id}`);
+        generateRealQrToDiv(holder, buildTicketQrPayload(ticket), 156);
+      });
+    }
+
+    function downloadTicketPNG(ticket) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 760;
+      canvas.height = 1260;
+      const ctx = canvas.getContext('2d');
+
+      const bgGrad = ctx.createRadialGradient(380, 220, 40, 380, 610, 780);
+      bgGrad.addColorStop(0, '#14388a');
+      bgGrad.addColorStop(0.55, '#07153b');
+      bgGrad.addColorStop(1, '#030817');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      function drawFirework(cx, cy, radius, color) {
+        for (let i = 0; i < 28; i++) {
+          const angle = (Math.PI * 2 * i) / 28;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(angle) * 12, cy + Math.sin(angle) * 12);
+          ctx.lineTo(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+          ctx.stroke();
+        }
+      }
+      drawFirework(130, 150, 85, 'rgba(245, 197, 66, 0.35)');
+      drawFirework(630, 170, 95, 'rgba(0, 170, 255, 0.38)');
+      drawFirework(610, 1040, 75, 'rgba(245, 197, 66, 0.28)');
+
+      ctx.strokeStyle = '#f5c542';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(26, 26, canvas.width - 52, canvas.height - 52);
+      ctx.strokeStyle = 'rgba(245, 197, 66, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(42, 42, canvas.width - 84, canvas.height - 84);
+
+      ctx.textAlign = 'center';
+      ctx.direction = 'rtl';
+
+      ctx.font = 'bold 46px sans-serif';
+      ctx.fillStyle = '#f5c542';
+      ctx.fillText('👑', 380, 105);
+
+      ctx.font = '900 54px Rubik, Heebo, sans-serif';
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText('NOVY GOD', 380, 175);
+
+      ctx.fillStyle = '#f5c542';
+      ctx.fillText('ISRAELI 2027', 380, 240);
+
+      ctx.fillStyle = '#f5c542';
+      ctx.beginPath();
+      ctx.roundRect(250, 265, 260, 48, 24);
+      ctx.fill();
+      ctx.fillStyle = '#04091a';
+      ctx.font = '900 28px Rubik, Heebo, sans-serif';
+      ctx.fillText('★ DJ GIL ★', 380, 298);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '900 32px Heebo, sans-serif';
+      ctx.fillText('— כרטיס כניסה —', 380, 365);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(205, 390, 350, 350, 28);
+      ctx.fill();
+
+      const tempHolder = document.createElement('div');
+      generateRealQrToDiv(tempHolder, buildTicketQrPayload(ticket), 300);
+
+      const finishSave = () => {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 40px Heebo, sans-serif';
+        ctx.fillText(ticket.fullName, 380, 800);
+
+        ctx.fillStyle = 'rgba(245, 197, 66, 0.22)';
+        ctx.strokeStyle = '#f5c542';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(170, 828, 420, 60, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f5c542';
+        ctx.font = '900 32px Heebo, sans-serif';
+        ctx.fillText(`מספר כרטיס: #${ticket.ticketNumber}`, 380, 868);
+
+        const allergyText = ticket.allergies || 'אין לי';
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '700 24px Heebo, sans-serif';
+        ctx.fillText(`אלרגיות: ${allergyText}`, 380, 932);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 26px Heebo, sans-serif';
+        ctx.fillText('תאריך: 31.12.2026  |  שעה: 20:00', 380, 990);
+        ctx.fillText('מקום: חדר אירועים  |  מחיר: 10 ₪', 380, 1040);
+
+        ctx.fillStyle = ticket.paid ? '#34d399' : '#fbbf24';
+        ctx.font = '900 28px Heebo, sans-serif';
+        ctx.fillText(ticket.paid ? '✓ שולם במזומן' : 'תשלום במזומן בכניסה • טרם שולם', 380, 1110);
+
+        ctx.fillStyle = '#93c5fd';
+        ctx.font = '600 22px Heebo, sans-serif';
+        ctx.fillText('נתראה במסיבה! 🎆', 380, 1170);
+
+        const link = document.createElement('a');
+        link.download = `NOVY_GOD_2027_Ticket_${ticket.ticketNumber}.png`;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      };
+
+      const qrCanvas = tempHolder.querySelector('canvas');
+      const qrImg = tempHolder.querySelector('img');
+      if (qrCanvas) {
+        ctx.drawImage(qrCanvas, 230, 415, 300, 300);
+        finishSave();
+      } else if (qrImg && qrImg.src) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 230, 415, 300, 300);
+          finishSave();
+        };
+        img.src = qrImg.src;
+      } else {
+        finishSave();
+      }
+    }
+
+    function lookupTickets() {
+      const q = document.getElementById('lookup-query').value.trim();
+      if (!q) return;
+      const db = loadDB();
+      const cleanNum = q.replace('#', '').padStart(3, '0');
+      const matches = db.tickets.filter(t =>
+        !t.cancelled && (t.phone.includes(q) || t.ticketNumber === cleanNum || t.id.toLowerCase() === q.toLowerCase() || t.orderId.toLowerCase() === q.toLowerCase())
+      );
+
+      const grid = document.getElementById('lookup-results-grid');
+      if (matches.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center text-amber-300 font-bold p-6 glass-card rounded-2xl">לא נמצאו כרטיסים תואמים.</div>';
+        return;
+      }
+      renderTicketCards(matches, 'lookup-results-grid');
+    }
+
+    // ==================== CAMERA & QR SCANNER ====================
+    let html5QrCode = null;
+
+    async function requestCameraAndScan() {
+      getAudioContext();
+
+      const statusBox = document.getElementById('camera-status-msg');
+      statusBox.classList.add('hidden');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusBox.textContent = 'הדפדפן חוסם גישה ישירה למצלמה במצב זה. לחץ על "📸 צלם כרטיס עם מצלמת הטלפון" או הקלד מספר כרטיס.';
+        statusBox.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+        stream.getTracks().forEach(track => track.stop());
+      } catch (err) {
+        statusBox.textContent = 'לא ניתנה הרשאה למצלמה בדפדפן (או שהקובץ נפתח מקומית ללא HTTPS). אשר הרשאת מצלמה בהגדרות הדפדפן, או השתמש בכפתור "📸 צלם כרטיס עם מצלמת הטלפון".';
+        statusBox.classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('start-cam-btn').classList.add('hidden');
+      document.getElementById('stop-cam-btn').classList.remove('hidden');
+
+      html5QrCode = new Html5Qrcode('qr-reader');
+      html5QrCode.start(
+        { facingMode: 'environment' },
+        { fps: 12, qrbox: { width: 240, height: 240 } },
+        (decodedText) => {
+          stopQrScanner();
+          processScannedToken(decodedText.trim());
+        },
+        () => {}
+      ).catch(() => {
+        statusBox.textContent = 'שגיאה בהפעלת סורק הווידאו. ניתן לצלם את הכרטיס דרך כפתור הצילום למעלה.';
+        statusBox.classList.remove('hidden');
+        stopQrScanner();
+      });
+    }
+
+    function stopQrScanner() {
+      if (html5QrCode) {
+        html5QrCode.stop().catch(() => {});
+        html5QrCode = null;
+      }
+      const startBtn = document.getElementById('start-cam-btn');
+      const stopBtn = document.getElementById('stop-cam-btn');
+      if (startBtn) startBtn.classList.remove('hidden');
+      if (stopBtn) stopBtn.classList.add('hidden');
+    }
+
+    function scanQrFromImageFile(e) {
+      getAudioContext();
+      const file = e.target.files[0];
+      if (!file) return;
+      const statusBox = document.getElementById('camera-status-msg');
+      statusBox.classList.add('hidden');
+
+      const fileScanner = new Html5Qrcode('qr-file-temp');
+      fileScanner.scanFile(file, true)
+        .then(decodedText => {
+          processScannedToken(decodedText.trim());
+          e.target.value = '';
+        })
+        .catch(() => {
+          playErrorBuzz();
+          statusBox.textContent = 'לא זוהה קוד QR ברור בתמונה. נסה לצלם שוב מקרוב ובאור טוב, או הזן מספר כרטיס ידנית.';
+          statusBox.classList.remove('hidden');
+          e.target.value = '';
+        });
+    }
+
+    function manualTicketCheck() {
+      getAudioContext();
+      const val = document.getElementById('manual-ticket-input').value.trim();
+      if (!val) return;
+      processScannedToken(val);
+    }
+
+    function processScannedToken(rawQuery) {
+      const query = rawQuery.trim();
+      const db = loadDB();
+      let ticket = null;
+
+      if (query.startsWith('NG27|')) {
+        const parts = query.split('|');
+        const ticketNum = (parts[1] || '001').padStart(3, '0');
+        const phoneVal = parts[2] || '';
+        const uniqueTokenId = (parts[3] || '').trim();
+
+        if (uniqueTokenId) {
+          ticket = db.tickets.find(t => t.id === uniqueTokenId);
+        }
+
+        if (!ticket) {
+          ticket = {
+            id: uniqueTokenId || generateSecureToken(),
+            ticketNumber: ticketNum,
+            orderId: 'SYNC-' + ticketNum,
+            orderQty: 1,
+            fullName: 'אורח VIP #' + ticketNum,
+            phone: phoneVal,
+            allergies: 'אין לי',
+            acceptedSafetyTerms: true,
+            acceptedAt: new Date().toLocaleString('he-IL'),
+            price: TICKET_PRICE,
+            paid: false,
+            paidBy: null,
+            paidAt: null,
+            entered: false,
+            enteredBy: null,
+            enteredAt: null,
+            cancelled: false,
+            createdAt: new Date().toLocaleString('he-IL')
+          };
+          db.tickets.push(ticket);
+          saveDB(db);
+        }
+      } else {
+        const upperQuery = query.toUpperCase();
+        const padded = query.replace('#', '').padStart(3, '0');
+        ticket = db.tickets.find(t => t.id.toUpperCase() === upperQuery || t.ticketNumber === padded);
+      }
+
+      const panel = document.getElementById('scan-result-panel');
+      panel.classList.remove('hidden');
+
+      if (!ticket) {
+        playErrorBuzz();
+        panel.className = 'glass-card rounded-3xl p-6 border-2 border-red-500 text-center space-y-3';
+        panel.innerHTML = `
+          <div class="text-5xl">❌</div>
+          <h3 class="font-black text-2xl text-red-400">כרטיס לא מוכר / לא קיים במערכת!</h3>
+          <p class="text-sm text-blue-200">הקוד שנסרק אינו תואם לאף כרטיס תקף.</p>
+        `;
+        return;
+      }
+
+      if (ticket.cancelled) {
+        playErrorBuzz();
+        panel.className = 'glass-card rounded-3xl p-6 border-2 border-red-500 text-center space-y-3';
+        panel.innerHTML = `
+          <div class="text-5xl">🚫</div>
+          <h3 class="font-black text-2xl text-red-400">כרטיס זה בוטל!</h3>
+          <p class="text-sm text-white">בעל הכרטיס: ${escapeHtml(ticket.fullName)} (#${ticket.ticketNumber})</p>
+        `;
+        return;
+      }
+
+      if (ticket.entered) {
+        playErrorBuzz();
+        panel.className = 'glass-card rounded-3xl p-6 border-2 border-red-500 text-center space-y-3';
+        panel.innerHTML = `
+          <div class="text-5xl">⚠️</div>
+          <h3 class="font-black text-2xl text-red-400">שים לב – הכרטיס כבר מומש!</h3>
+          <div class="text-base font-bold text-white">${escapeHtml(ticket.fullName)} • כרטיס #${ticket.ticketNumber} (${escapeHtml(ticket.id)})</div>
+          <div class="text-xs text-amber-300">אושרה כניסה בתאריך ${ticket.enteredAt} על ידי ${escapeHtml(ticket.enteredBy || '')}</div>
+        `;
+        return;
+      }
+
+      playCashRegisterBeep();
+
+      const allergyText = ticket.allergies || 'אין לי';
+      const hasAllergy = allergyText !== 'אין לי' && allergyText !== 'אין';
+
+      panel.className = `glass-card rounded-3xl p-6 border-2 ${ticket.paid ? 'border-emerald-400' : 'border-amber-400'} space-y-4`;
+      panel.innerHTML = `
+        <div class="flex justify-between items-center border-b border-blue-500/30 pb-3">
+          <div>
+            <div class="text-xs text-blue-300">בעל הכרטיס</div>
+            <div class="font-black text-2xl text-white">${escapeHtml(ticket.fullName)}</div>
+            <div class="text-[11px] font-mono text-blue-300 mt-0.5">קוד כרטיס: ${escapeHtml(ticket.id)}</div>
+          </div>
+          <div class="px-4 py-1.5 rounded-xl bg-yellow-400/20 border border-yellow-400 font-black text-yellow-300 text-lg">
+            #${ticket.ticketNumber}
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl text-sm font-bold ${hasAllergy ? 'bg-red-500/25 border border-red-400 text-red-200' : 'bg-[#04091a] text-blue-200'}">
+          אלרגיות: ${escapeHtml(allergyText)}
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div class="p-3 rounded-xl bg-[#04091a]">
+            <div class="text-xs text-blue-300">מחיר כרטיס</div>
+            <div class="font-black text-lg text-white">10 ₪ (מזומן)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#04091a]">
+            <div class="text-xs text-blue-300">מצב כניסה</div>
+            <div class="font-bold text-cyan-300">טרם נכנס</div>
+          </div>
+        </div>
+
+        ${!ticket.paid ? `
+          <div class="p-4 rounded-2xl bg-amber-500/20 border border-amber-400 text-center space-y-3">
+            <div class="font-black text-lg text-amber-300">טרם שולם – יש לגבות 10 ₪ במזומן</div>
+            <button type="button" onclick="markTicketPaid('${ticket.id}')" class="w-full btn-gold py-3.5 rounded-xl text-base">
+              💵 קיבלתי תשלום במזומן – סמן כשולם
+            </button>
+          </div>
+          <button type="button" disabled class="w-full py-3.5 rounded-xl bg-slate-700 text-slate-400 font-bold cursor-not-allowed">
+            🔒 אשר כניסה (יש לסמן תשלום קודם)
+          </button>
+        ` : `
+          <div class="p-3 rounded-xl bg-emerald-500/20 border border-emerald-400 text-center font-black text-emerald-300 text-lg">
+            ✓ הכרטיס שולם
+          </div>
+          <button type="button" onclick="approveTicketEntry('${ticket.id}')" class="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#04091a] font-black text-lg shadow-lg">
+            ✅ אשר כניסה לאירוע
+          </button>
+        `}
+      `;
+    }
+
+    function markTicketPaid(ticketId) {
+      playCashRegisterBeep();
+      const session = getSession();
+      if (!session) return;
+      const db = loadDB();
+      const ticket = db.tickets.find(t => t.id === ticketId);
+      if (!ticket || ticket.paid) return;
+
+      ticket.paid = true;
+      ticket.paidBy = session.name;
+      ticket.paidAt = new Date().toLocaleString('he-IL');
+      saveDB(db);
+      processScannedToken(ticket.id);
+    }
+
+    function approveTicketEntry(ticketId) {
+      playCashRegisterBeep();
+      const session = getSession();
+      if (!session) return;
+      const db = loadDB();
+      const ticket = db.tickets.find(t => t.id === ticketId);
+      if (!ticket) return;
+
+      if (!ticket.paid) {
+        alert('לא ניתן לאשר כניסה לפני סימון תשלום במזומן!');
+        return;
+      }
+      if (ticket.entered) {
+        alert('שים לב – הכרטיס כבר מומש!');
+        processScannedToken(ticket.id);
+        return;
+      }
+
+      ticket.entered = true;
+      ticket.enteredBy = session.name;
+      ticket.enteredAt = new Date().toLocaleString('he-IL');
+      saveDB(db);
+
+      const panel = document.getElementById('scan-result-panel');
+      panel.className = 'glass-card rounded-3xl p-6 border-2 border-emerald-400 text-center space-y-3';
+      panel.innerHTML = `
+        <div class="text-5xl">🎉</div>
+        <h3 class="font-black text-2xl text-emerald-300">הכניסה אושרה בהצלחה!</h3>
+        <div class="text-base font-bold text-white">${escapeHtml(ticket.fullName)} • כרטיס #${ticket.ticketNumber}</div>
+        <div class="text-xs text-blue-200">זמן כניסה: ${ticket.enteredAt}</div>
+      `;
+    }
+
+    // ==================== ADMIN DASHBOARD ====================
+    function switchAdminTab(tab) {
+      ['stats', 'tickets', 'staff', 'shopping'].forEach(t => {
+        document.getElementById('admin-tab-' + t).classList.add('hidden');
+        const btn = document.getElementById('tab-btn-' + t);
+        btn.className = 'admin-tab-btn px-4 py-2 rounded-xl font-bold bg-blue-950 text-blue-200';
+      });
+      document.getElementById('admin-tab-' + tab).classList.remove('hidden');
+      document.getElementById('tab-btn-' + tab).className = 'admin-tab-btn px-4 py-2 rounded-xl font-bold bg-yellow-400 text-[#04091a]';
+      renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      const db = loadDB();
+      const active = db.tickets.filter(t => !t.cancelled);
+      const uniqueOrders = new Set(active.map(t => t.orderId)).size;
+      const totalTickets = active.length;
+      const remaining = Math.max(0, MAX_CAPACITY - totalTickets);
+      const paidCount = active.filter(t => t.paid).length;
+      const unpaidCount = totalTickets - paidCount;
+      const enteredCount = active.filter(t => t.entered).length;
+      const notEnteredCount = totalTickets - enteredCount;
+      const actualRevenue = paidCount * TICKET_PRICE;
+      const expectedRevenue = totalTickets * TICKET_PRICE;
+
+      const kpis = [
+        { label: 'מספר הרשמות (הזמנות)', val: uniqueOrders, color: 'text-white' },
+        { label: 'סה״כ כרטיסים שהוזמנו', val: `${totalTickets} / ${MAX_CAPACITY}`, color: 'text-cyan-300' },
+        { label: 'מקומות שנותרו', val: remaining, color: 'text-blue-300' },
+        { label: 'כרטיסים ששולמו', val: paidCount, color: 'text-emerald-400' },
+        { label: 'כרטיסים שלא שולמו', val: unpaidCount, color: 'text-amber-400' },
+        { label: 'נכנסו לאירוע בפועל', val: enteredCount, color: 'text-emerald-300' },
+        { label: 'עדיין לא נכנסו', val: notEnteredCount, color: 'text-slate-300' },
+        { label: 'הכנסות שהתקבלו בפועל', val: `${actualRevenue} ₪`, color: 'gold-text' },
+        { label: 'הכנסות צפויות (סה״כ)', val: `${expectedRevenue} ₪`, color: 'text-yellow-200' }
+      ];
+
+      document.getElementById('admin-kpi-grid').innerHTML = kpis.map(k => `
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-blue-200">${k.label}</div>
+          <div class="font-black text-2xl mt-1 ${k.color}">${k.val}</div>
+        </div>
+      `).join('');
+
+      const capPct = Math.round((totalTickets / MAX_CAPACITY) * 100);
+      const paidPct = totalTickets ? Math.round((paidCount / totalTickets) * 100) : 0;
+      const entPct = totalTickets ? Math.round((enteredCount / totalTickets) * 100) : 0;
+
+      document.getElementById('admin-visual-bars').innerHTML = `
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>תפוסת כרטיסים (${totalTickets}/${MAX_CAPACITY})</span><span>${capPct}%</span></div>
+          <div class="w-full h-3 bg-blue-950 rounded-full overflow-hidden"><div class="h-full bg-cyan-400" style="width:${capPct}%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>אחוז גביית מזומן (${paidCount}/${totalTickets})</span><span>${paidPct}%</span></div>
+          <div class="w-full h-3 bg-blue-950 rounded-full overflow-hidden"><div class="h-full bg-emerald-400" style="width:${paidPct}%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>אחוז כניסה לאירוע (${enteredCount}/${totalTickets})</span><span>${entPct}%</span></div>
+          <div class="w-full h-3 bg-blue-950 rounded-full overflow-hidden"><div class="h-full bg-yellow-400" style="width:${entPct}%"></div></div>
+        </div>
+      `;
+
+      renderAdminTicketsTable();
+      renderStaffList();
+      renderShoppingList();
+    }
+
+    function renderAdminTicketsTable() {
+      const db = loadDB();
+      const q = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+      const paidFilter = document.getElementById('admin-filter-paid')?.value || 'all';
+      const entFilter = document.getElementById('admin-filter-entered')?.value || 'all';
+
+      const filtered = db.tickets.filter(t => {
+        const allergy = (t.allergies || 'אין לי').toLowerCase();
+        if (q && !(t.fullName.toLowerCase().includes(q) || t.phone.includes(q) || t.ticketNumber.includes(q) || t.id.toLowerCase().includes(q) || allergy.includes(q))) return false;
+        if (paidFilter === 'paid' && !t.paid) return false;
+        if (paidFilter === 'unpaid' && t.paid) return false;
+        if (entFilter === 'entered' && !t.entered) return false;
+        if (entFilter === 'not_entered' && t.entered) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('admin-tickets-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" class="p-6 text-center text-blue-300">אין נתונים להצגה כרגע.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(t => {
+        const allergyText = t.allergies || 'אין לי';
+        const hasAllergy = allergyText !== 'אין לי' && allergyText !== 'אין';
+        return `
+        <tr class="${t.cancelled ? 'opacity-40 line-through' : 'hover:bg-blue-900/30'}">
+          <td class="p-3 font-black text-yellow-300">#${t.ticketNumber} <span class="block text-[10px] font-mono text-blue-300">${escapeHtml(t.id)}</span></td>
+          <td class="p-3 font-bold">${escapeHtml(t.fullName)}</td>
+          <td class="p-3 font-mono text-xs">${escapeHtml(t.phone)}</td>
+          <td class="p-3 text-xs font-bold ${hasAllergy ? 'text-red-300' : 'text-blue-200'}">${escapeHtml(allergyText)}</td>
+          <td class="p-3 text-center">${t.orderQty}</td>
+          <td class="p-3 text-xs font-bold ${t.acceptedSafetyTerms ? 'text-emerald-300' : 'text-amber-300'}">${t.acceptedSafetyTerms ? 'אושר ✓' : 'לא אושר'}</td>
+          <td class="p-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${t.paid ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
+              ${t.paid ? 'שולם ✓' : 'טרם שולם'}
+            </span>
+          </td>
+          <td class="p-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${t.entered ? 'bg-cyan-500/20 text-cyan-300' : 'bg-slate-700 text-slate-300'}">
+              ${t.entered ? 'נכנס ✓' : 'טרם נכנס'}
+            </span>
+          </td>
+          <td class="p-3 text-xs text-blue-200">${t.createdAt}</td>
+          <td class="p-3 flex flex-wrap gap-1.5">
+            ${!t.cancelled ? `
+              <button type="button" onclick="adminTogglePaid('${t.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600/80 hover:bg-emerald-600 text-xs font-bold">
+                ${t.paid ? 'בטל תשלום' : 'סמן שולם'}
+              </button>
+              <button type="button" onclick="adminCancelTicket('${t.id}')" class="px-2.5 py-1 rounded-lg bg-red-600/80 hover:bg-red-600 text-xs font-bold">
+                בטל כרטיס
+              </button>
+            ` : '<span class="text-xs text-red-400">מבוטל</span>'}
+          </td>
+        </tr>
+      `;}).join('');
+    }
+
+    function adminTogglePaid(ticketId) {
+      const session = getSession();
+      const db = loadDB();
+      const t = db.tickets.find(x => x.id === ticketId);
+      if (!t) return;
+      t.paid = !t.paid;
+      t.paidBy = t.paid ? session.name : null;
+      t.paidAt = t.paid ? new Date().toLocaleString('he-IL') : null;
+      saveDB(db);
+      renderAdminDashboard();
+    }
+
+    function adminCancelTicket(ticketId) {
+      if (!confirm('האם לבטל כרטיס זה ולפנות מקום במכסת 80 הכרטיסים?')) return;
+      const db = loadDB();
+      const t = db.tickets.find(x => x.id === ticketId);
+      if (!t) return;
+      t.cancelled = true;
+      saveDB(db);
+      renderAdminDashboard();
+    }
+
+    function addStaffUser(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-staff-name').value.trim();
+      const email = document.getElementById('new-staff-email').value.trim().toLowerCase();
+      const password = document.getElementById('new-staff-pass').value.trim();
+      const role = document.getElementById('new-staff-role').value;
+
+      const db = loadDB();
+      if (db.staff.some(s => s.email.toLowerCase() === email)) {
+        alert('אימייל זה כבר קיים במערכת.');
+        return;
+      }
+
+      db.staff.push({
+        id: 'staff-' + Date.now(),
+        name,
+        email,
+        password,
+        role
+      });
+      saveDB(db);
+      e.target.reset();
+      renderStaffList();
+    }
+
+    function deleteStaffUser(id) {
+      if (id === 'admin-root') return;
+      if (!confirm('למחוק משתמש צוות זה?')) return;
+      const db = loadDB();
+      db.staff = db.staff.filter(s => s.id !== id);
+      saveDB(db);
+      renderStaffList();
+    }
+
+    function renderStaffList() {
+      const db = loadDB();
+      document.getElementById('staff-list-container').innerHTML = db.staff.map(s => `
+        <div class="p-3.5 rounded-xl bg-[#04091a] border border-blue-500/30 flex justify-between items-center">
+          <div>
+            <div class="font-bold text-white">${escapeHtml(s.name)}</div>
+            <div class="text-xs text-blue-300" dir="ltr">${escapeHtml(s.email)} • סיסמה: ${escapeHtml(s.password)}</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-bold ${s.role === 'admin' ? 'bg-yellow-400/20 text-yellow-300' : 'bg-emerald-500/20 text-emerald-300'}">
+              ${s.role === 'admin' ? 'מנהל ראשי' : 'עובד כניסה'}
+            </span>
+          </div>
+          ${s.id !== 'admin-root' ? `<button type="button" onclick="deleteStaffUser('${s.id}')" class="px-3 py-1.5 rounded-lg bg-red-600/80 text-xs font-bold">מחק</button>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function updateBudget(val) {
+      const db = loadDB();
+      db.budget = Math.max(0, Number(val) || 0);
+      saveDB(db);
+      renderShoppingList();
+    }
+
+    function addShoppingItem(e) {
+      e.preventDefault();
+      const name = document.getElementById('shop-name').value.trim();
+      const price = parseFloat(document.getElementById('shop-price').value) || 0;
+      const db = loadDB();
+      db.shopping.push({
+        id: 'item-' + Date.now(),
+        name,
+        price,
+        bought: false
+      });
+      saveDB(db);
+      e.target.reset();
+      renderShoppingList();
+    }
+
+    function toggleShoppingBought(id) {
+      const db = loadDB();
+      const item = db.shopping.find(i => i.id === id);
+      if (item) item.bought = !item.bought;
+      saveDB(db);
+      renderShoppingList();
+    }
+
+    function deleteShoppingItem(id) {
+      const db = loadDB();
+      db.shopping = db.shopping.filter(i => i.id !== id);
+      saveDB(db);
+      renderShoppingList();
+    }
+
+    function renderShoppingList() {
+      const db = loadDB();
+      document.getElementById('budget-input').value = db.budget;
+      const totalSpent = db.shopping.reduce((sum, item) => sum + Number(item.price || 0), 0);
+      const remaining = db.budget - totalSpent;
+
+      document.getElementById('shopping-spent-display').textContent = `${totalSpent} ₪`;
+      const remEl = document.getElementById('shopping-remaining-display');
+      remEl.textContent = `${remaining} ₪`;
+      remEl.className = `font-black text-2xl mt-1 ${remaining < 0 ? 'text-red-400' : 'text-emerald-400'}`;
+
+      const listEl = document.getElementById('shopping-items-list');
+      if (db.shopping.length === 0) {
+        listEl.innerHTML = '<div class="text-sm text-blue-300 text-center py-4">רשימת הקניות ריקה. הוסף פריטים למעלה.</div>';
+        return;
+      }
+
+      listEl.innerHTML = db.shopping.map(item => `
+        <div class="p-3 rounded-xl bg-[#04091a] border border-blue-500/30 flex justify-between items-center gap-3">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" ${item.bought ? 'checked' : ''} onchange="toggleShoppingBought('${item.id}')" class="w-5 h-5 accent-yellow-400 cursor-pointer" />
+            <span class="font-bold ${item.bought ? 'line-through text-slate-400' : 'text-white'}">${escapeHtml(item.name)}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-black text-yellow-300">${item.price} ₪</span>
+            <button type="button" onclick="deleteShoppingItem('${item.id}')" class="text-red-400 hover:text-red-300 text-sm font-bold">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function exportRegistrationsCSV() {
+      const db = loadDB();
+      const headers = ['מספר כרטיס', 'שם מלא', 'טלפון', 'אלרגיות', 'כמות בהזמנה', 'אישור תקנון', 'שולם', 'נכנס', 'תאריך הרשמה'];
+      const rows = db.tickets.filter(t => !t.cancelled).map(t => [
+        t.ticketNumber,
+        `"${t.fullName.replace(/"/g, '""')}"`,
+        `"${t.phone}"`,
+        `"${(t.allergies || 'אין לי').replace(/"/g, '""')}"`,
+        t.orderQty,
+        t.acceptedSafetyTerms ? 'כן' : 'לא',
+        t.paid ? 'כן' : 'לא',
+        t.entered ? 'כן' : 'לא',
+        `"${t.createdAt}"`
+      ]);
+      const csv = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'NOVY_GOD_2027_Registrations.csv';
+      link.click();
+    }
+
+    function exportBackupJSON() {
+      const db = loadDB();
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `NOVY_GOD_2027_Backup_${Date.now()}.json`;
+      link.click();
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && Array.isArray(parsed.tickets)) {
+            saveDB(parsed);
+            renderAdminDashboard();
+            alert('הנתונים שוחזרו בהצלחה!');
+          }
+        } catch (err) {
+          alert('קובץ גיבוי לא תקין.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    loadDB();
+    updateRemainingSeatsUI();
+    updateAuthUI();
+  </script>
+</body>
+</html>
